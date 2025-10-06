@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Chat - Streaming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="streaming-page-wrapper">
+        <div class="main-content">
+            <div class="video-grid">
+                <div class="video-card">
+                    <video id="localVideo" autoplay muted playsinline></video>
+                    <div class="profile-bar glass-effect visible">
+                        <div class="info"><span class="name">You</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <video id="remoteVideo" autoplay playsinline></video>
+                    <div id="connecting-overlay">
+                        <div class="connecting-dots"><span></span><span></span><span></span></div>
+                        <p>Searching for a partner...</p>
+                    </div>
+                    <div id="remoteProfileBar" class="profile-bar glass-effect">
+                        <div class="info"><span class="name">Stranger</span></div>
+                    </div>
+                </div>
+            </div>
+            <div id="controls-container" class="app-controls glass-effect">
+                <button id="micBtn" class="control-btn" title="Toggle Mic"><i class="fas fa-microphone"></i></button>
+                <button id="camBtn" class="control-btn" title="Toggle Camera"><i class="fas fa-video"></i></button>
+                <button id="chatBtn" class="control-btn" title="Toggle Chat"><i class="fas fa-comments"></i></button>
+                <button id="nextBtn" class="control-btn" title="Next Stranger"><i class="fas fa-forward-step"></i></button>
+                <button id="endBtn" class="control-btn end-call-btn" title="End Call"><i class="fas fa-phone-slash"></i></button>
+            </div>
+        </div>
+        <div id="chatPanel" class="chat-panel glass-effect">
+            <div class="chat-header">
+                <h3>Chat</h3>
+                <button id="closeChatBtn" class="close-chat-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Aa" autocomplete="off">
+                <button type="submit" id="sendBtn" class="control-btn"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- This script is served automatically by Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- Our custom client-side logic -->
+    <script src="/js/main.js"></script>
+</body>
+</html>

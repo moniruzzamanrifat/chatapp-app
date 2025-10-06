@@ -1,0 +1,62 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json.tsbak
+*.tgz
+
+# Env files
+.env
+.env.*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+dist/
+build/
+out/
+public/build/
+.next/
+.vercel/
+.vercel_build_output/
+.cache/
+.cache-loader/
+.parcel-cache/
+.esbuild/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Logs
+logs/
+*.log
+debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Misc
+*.pem
+*.key
+*.crt
+*.p12
+
+# Test / coverage reports
+coverage/
+reports/
+
+# Optional: lock files you want to keep? (most projects commit lockfiles — do NOT ignore if you want reproducible installs)
+# package-lock.json
+# yarn.lock
