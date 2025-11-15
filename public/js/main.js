@@ -27,12 +27,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- STUN/TURN Server Configuration ---
     const iceServers = {
-        iceServers: [
-            { urls: 'stun:stun.l.google.com:19302' },
-            { urls: 'stun:stun1.l.google.com:19302' },
-            { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
-        ],
-    };
+  iceServers: [
+    // Google STUN servers
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:stun2.l.google.com:19302' },
+    { urls: 'stun:stun3.l.google.com:19302' },
+    { urls: 'stun:stun4.l.google.com:19302' },
+
+    // Mozilla STUN
+    { urls: 'stun:stun.services.mozilla.com' },
+
+    // Other public STUN servers
+    { urls: 'stun:stun.stunprotocol.org:3478' },
+    { urls: 'stun:stun.ekiga.net' },
+    { urls: 'stun:stun.freeswitch.org' },
+    { urls: 'stun:stun.ideasip.com' },
+    { urls: 'stun:stun.iptel.org' },
+    { urls: 'stun:stun.voipbuster.com' },
+    { urls: 'stun:stun.voxgratia.org' },
+    { urls: 'stun:stun.counterpath.net' },
+    { urls: 'stun:stun.sipgate.net' },
+
+    // Public TURN server (limited free relay)
+    {
+      urls: 'turn:openrelay.metered.ca:80',
+      username: 'openrelayproject',
+      credential: 'openrelayproject'
+    },
+    {
+      urls: 'turn:openrelay.metered.ca:443',
+      username: 'openrelayproject',
+      credential: 'openrelayproject'
+    },
+    {
+      urls: 'turn:openrelay.metered.ca:443?transport=tcp',
+      username: 'openrelayproject',
+      credential: 'openrelayproject'
+    }
+  ],
+};
+
 
     // --- Socket.IO Connection ---
     const socket = io();
